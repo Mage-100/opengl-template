@@ -3,13 +3,14 @@
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <stdexcept>
 
 #include "Window.hpp"
 
 Window::Window(const char* windowName) {
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     window = glfwCreateWindow(width, height, windowName, NULL, NULL);
@@ -22,10 +23,11 @@ Window::Window(const char* windowName) {
 
     glfwMakeContextCurrent(window);
 
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        std::cerr << "Error: Failed to initialize OpenGL Context" << std::endl;
+    int version = gladLoadGL();
+    if (version == 0) {
         glfwTerminate();
-        exit(1);
+        printf("Failed to initialize OpenGL context\n");
+        throw std::runtime_error("Failed to inintialize OpenGL context\n");
     }
 
     glfwSetWindowUserPointer(window, this);
@@ -37,7 +39,7 @@ Window::Window(const char* windowName) {
 Window::Window(int w, int h, const char* windowName) : width(w), height(h) {
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     window = glfwCreateWindow(width, height, windowName, NULL, NULL);
@@ -50,10 +52,11 @@ Window::Window(int w, int h, const char* windowName) : width(w), height(h) {
 
     glfwMakeContextCurrent(window);
 
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        std::cerr << "Error: Failed to initialize OpenGL Context" << std::endl;
+    int version = gladLoadGL();
+    if (version == 0) {
         glfwTerminate();
-        exit(1);
+        printf("Failed to initialize OpenGL context\n");
+        throw std::runtime_error("Failed to inintialize OpenGL context\n");
     }
 
     glfwSetWindowUserPointer(window, this);

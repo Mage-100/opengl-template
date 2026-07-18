@@ -5,6 +5,7 @@ add_library(core
     "${CMAKE_CURRENT_SOURCE_DIR}/VertexBufferLayout.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Framebuffer.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Camera.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Shader.cpp"
 )
 
 target_include_directories(core PUBLIC
